@@ -37,6 +37,19 @@ Don't run it together with `svx.look`: both replace the same parts.
 `data-*` names and the built-in list and tab (`built-in.ts`) are not promised by Pi Roam. Run the tests:
 `test/names.test.ts` names each token and each `data-*` name that is gone, the type check each component.
 
+## Install
+
+Needs Pi Roam 1.12 or newer, and it asks for `pi.coding`, `pi.layout` and `pi.transcript`.
+
+From the shell, on the running Pi:
+
+```sh
+git clone https://github.com/heyhuynhgiabuu/pi-roam-look
+pi-roam plugin install pi-roam-look
+```
+
+Or on the Plugins page, add `pi-roam-look` as a source.
+
 ## Develop
 
 ```sh
