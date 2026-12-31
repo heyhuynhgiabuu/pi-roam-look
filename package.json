@@ -1,0 +1,23 @@
+{
+	"name": "pi-roam-look",
+	"version": "0.1.0",
+	"private": true,
+	"description": "A window shaped after Google Antigravity: a dark ground, content on rounded cards, projects above sessions, one message box. Colours stay with your theme.",
+	"keywords": [
+		"pi-roam-plugin"
+	],
+	"license": "MIT",
+	"type": "module",
+	"engines": {
+		"node": ">=26.15.1"
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-roam": "^1.12.0"
+	},
+	"scripts": {
+		"test": "bash scripts/test.sh"
+	},
+	"devDependencies": {
+		"@earendil-works/pi-roam": "^1.12.0"
+	}
+}

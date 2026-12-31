@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "work.look",
+	"version": "0.1.0",
+	"title": "Look",
+	"description": "A window shaped after Google Antigravity: a dark ground, content on rounded cards, projects above sessions, one message box. Colours stay with your theme.",
+	"icon": "draw",
+	"requires": ["pi.coding", "pi.layout", "pi.transcript"]
+}

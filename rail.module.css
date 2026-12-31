@@ -1,0 +1,23 @@
+.places {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-medium);
+}
+
+.half {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+.heading {
+	margin: 0;
+	padding-inline: var(--rail-row-start) var(--rail-row-end);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+/* A half without rows still says why (a refusal, an error), but needs no heading. */
+.half:not(:has(li)) > .heading {
+	display: none;
+}

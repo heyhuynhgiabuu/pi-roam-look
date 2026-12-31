@@ -1,0 +1,302 @@
+/* A window shaped after Google Antigravity: the list and the heads of the panes lie on one dark ground, what a person
+ * reads lies on rounded cards, and the message box holds its own controls.
+ *
+ * - No colour of its own: each comes from a token, so the look follows Pi's themes and those of `work.theme`.
+ * - Only `data-*` names and roles, never a class: Pi Roam hashes them. `test/names.test.ts` names each one that is gone.
+ * - `:root:root:root:root` wins over the rules of Pi Roam's plugins and of `work.theme` without `!important`.
+ * - `::before` and `::after` of the element around `[data-transcript]` belong to the wallpapers of `work.theme`. */
+
+/* ---- Tokens ---- */
+
+:root:root:root:root {
+	--primitive-font-family-sans-serif: "Google Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+	--primitive-font-family-mono: "Google Sans Code", "SFMono-Regular", ui-monospace, "Menlo", monospace;
+	--primitive-dimension-radius-100: 0.5rem;
+	--primitive-dimension-radius-200: 0.75rem;
+	--primitive-dimension-radius-300: 1rem;
+
+	--look-ground: light-dark(
+		color-mix(in srgb, var(--semantic-color-text-primary) 5%, var(--semantic-color-background-canvas)),
+		color-mix(in srgb, black 30%, var(--semantic-color-background-canvas))
+	);
+	--look-line: color-mix(in srgb, var(--semantic-color-text-primary) 11%, transparent);
+	--look-fill: color-mix(in srgb, var(--semantic-color-text-primary) 6%, transparent);
+	--look-fill-strong: color-mix(in srgb, var(--semantic-color-text-primary) 10%, transparent);
+	/* Quiet text on a fill needs a step more than on the canvas. */
+	--look-quiet: color-mix(in srgb, var(--semantic-color-text-primary) 15%, var(--semantic-color-text-secondary));
+}
+
+/* ---- The window: one ground, content on cards ---- */
+
+@media (width >= 48rem) {
+	:root:root:root:root {
+		--look-gap: 0.5rem;
+
+		/* The row form lies over the app, so it stays clear. */
+		& [data-frame]:has([data-coding-app="desktop"]) > [data-title-bar]:not([data-top-bar="row"]),
+		& [data-coding-app="desktop"] {
+			background: var(--look-ground);
+			border-color: transparent;
+		}
+		& [data-coding-sidebar] {
+			background: var(--semantic-color-background-canvas);
+			border-color: transparent;
+		}
+		& [data-coding-app="desktop"] [data-coding-title-row] {
+			border-color: transparent;
+		}
+		& [data-coding-splitter]:not(:hover, :focus-visible) {
+			background: transparent;
+		}
+
+		/* A pane of a session, or any other screen below the head of the window. */
+		&
+			[data-coding-app="desktop"]
+			> main
+			:is([data-pane-layout] [data-pane-body], [data-coding-title-row] + *) {
+			margin: 0 var(--look-gap) var(--look-gap) 0;
+			border: 1px solid var(--look-line);
+			border-radius: var(--primitive-dimension-radius-200);
+			background: var(--semantic-color-background-canvas);
+		}
+		& [data-coding-app="desktop"]:has([data-coding-sidebar][data-collapsed]) > main {
+			margin-inline-start: var(--look-gap);
+		}
+		& [data-coding-app="desktop"] [data-pane-divider]:not(:hover, :focus-visible) {
+			background: transparent;
+		}
+	}
+}
+
+/* ---- The heads of the panes: a name, or pills ---- */
+
+@media (width >= 48rem) {
+	:root:root:root:root [data-coding-app="desktop"] {
+		& [data-pane-tabs] {
+			background: transparent;
+		}
+		& [data-pane-tabs]::after,
+		& [data-pane-tab]::before {
+			border: 0;
+		}
+		& [data-pane-tab] {
+			margin-inline-end: 0.125rem;
+			border-radius: var(--semantic-dimension-radius-full);
+			background: transparent;
+		}
+		& [data-pane-tab]::before {
+			inset-block: 0.25rem;
+			z-index: -1;
+			border-radius: inherit;
+		}
+		& [data-pane-tab][data-active]::before {
+			background: var(--look-fill-strong);
+		}
+		/* A chat alone is no choice between tabs: only its name. */
+		& [data-pane-solo="transcript"] [data-pane-tab] {
+			max-inline-size: 32rem;
+
+			&::before {
+				background: none;
+			}
+		}
+	}
+}
+
+/* ---- The list ---- */
+
+/* A weak selector on purpose: a theme that gives the list colours of its own (`work.theme`) wins. */
+[data-coding-sidebar] {
+	--semantic-color-background-canvas: var(--look-ground);
+	--semantic-color-text-secondary: var(--look-quiet);
+}
+
+:root:root:root:root {
+	/* New: the one framed button of the list. */
+	& [data-coding-rail-actions] > :has(> [data-coding-new]) {
+		margin-block-end: 0.375rem;
+		border-radius: var(--semantic-dimension-radius-small);
+		background: var(--look-fill);
+		box-shadow: inset 0 0 0 1px var(--look-line);
+	}
+	& [data-coding-rail] :has(> [data-coding-row][data-active]) {
+		background: var(--look-fill-strong);
+		box-shadow: inset 0 0 0 1px var(--look-line);
+	}
+	& [data-coding-row][data-active] {
+		font-weight: inherit;
+	}
+
+	& [data-coding-pinned-label] {
+		font: var(--semantic-typography-ui-secondary);
+	}
+
+	/* The foot: Settings by its name at the start, the other switches at the end. */
+	& [data-coding-sidebar] [data-coding-rail-foot] {
+		border-color: transparent;
+	}
+	& [data-coding-sidebar]:not([data-collapsed]) [data-coding-pi-settings] {
+		order: -1;
+		inline-size: auto;
+		margin-inline-end: auto;
+		padding-inline: 0.125rem 0.5rem;
+		gap: 0.5rem;
+
+		&::before {
+			inline-size: 100%;
+		}
+		&::after {
+			position: static;
+			content: attr(aria-label);
+			font: var(--semantic-typography-ui-secondary);
+		}
+	}
+	& [data-coding-sidebar]:not([data-collapsed]) [data-coding-rail-collapse] {
+		margin-inline: 0;
+	}
+}
+
+/* ---- The chat ---- */
+
+:root:root:root:root {
+	& [data-transcript-user] > :first-child {
+		padding: 0.625rem 1rem;
+		border: 1px solid var(--look-line);
+		border-radius: 1.25rem;
+	}
+	& [data-transcript] :not(pre) > code {
+		border-radius: 0.375rem;
+	}
+}
+
+/* ---- The message box ---- */
+
+:root:root:root:root {
+	& [data-composer-field] {
+		--composer-padding: 0.5rem;
+		border-color: var(--look-line);
+		border-radius: 1.25rem;
+		/* The same under the pointer: over the row it holds, which is no part of it, it would lose the hover's fill. */
+		background: var(--semantic-color-background-fill-secondary);
+		/* The faint second ring around the box. */
+		box-shadow: 0 0 0 0.25rem var(--look-fill);
+	}
+	/* Send: a light disc once there is something to send. */
+	& :is([data-composer-send], [data-composer-stop])::before {
+		inset: 0;
+		border-radius: var(--semantic-dimension-radius-full);
+		background: var(--look-fill-strong);
+	}
+	& [data-composer-stop]:hover::before {
+		background: color-mix(in srgb, var(--semantic-color-text-primary) 18%, transparent);
+	}
+	& [data-composer-stop]:active::before {
+		background: color-mix(in srgb, var(--semantic-color-text-primary) 26%, transparent);
+	}
+	& [data-composer-send]:not([data-disabled]) {
+		color: var(--semantic-color-background-canvas);
+
+		&::before {
+			background: var(--semantic-color-text-primary);
+		}
+		&:hover::before {
+			background: color-mix(in srgb, var(--semantic-color-text-primary) 86%, var(--semantic-color-background-canvas));
+		}
+		&:active::before {
+			background: color-mix(in srgb, var(--semantic-color-text-primary) 76%, var(--semantic-color-background-canvas));
+		}
+	}
+
+	/* The context as a ring: the meter's fill is as wide as its share of the track, and that gives the angle:
+	 * `tan(atan2(a, b))` is `a / b` as a number. Not inside the container query below: there the `::before` would ask the
+	 * fill itself, which is a container. */
+	& [data-figure="context"] [role="meter"] > :first-child {
+		--look-ring: 1rem;
+		inline-size: var(--look-ring);
+		block-size: var(--look-ring);
+		border-radius: 50%;
+		background: none;
+		overflow: visible;
+		box-shadow: inset 0 0 0 2px var(--look-line);
+
+		& > * {
+			position: relative;
+			container-type: inline-size;
+			background: none;
+			color: var(--semantic-color-text-primary);
+		}
+		& > *::before {
+			position: absolute;
+			inset-block-start: 0;
+			inset-inline-start: 0;
+			inline-size: var(--look-ring);
+			block-size: var(--look-ring);
+			border-radius: 50%;
+			background: conic-gradient(currentColor calc(360deg * tan(atan2(100cqi, var(--look-ring)))), transparent 0);
+			mask: radial-gradient(closest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+			content: "";
+		}
+	}
+	& [data-figure="context"] [data-semantic="warning"] > :first-child > * {
+		color: var(--semantic-color-icon-warning);
+	}
+	& [data-figure="context"] [data-semantic="negative"] > :first-child > * {
+		color: var(--semantic-color-icon-negative);
+	}
+}
+
+/* With room, the row below the box (model, location, figures) stands inside it, between Attach and Send. It stays where it
+ * is in the document and moves by its margin alone; where it covers the box only its buttons take a press. A touch
+ * screen, a narrow pane and a row that says an error (it needs a line of its own) keep Pi Roam's row below. */
+@media (width >= 48rem) and (not (pointer: coarse)) {
+	@container (inline-size > 28rem) {
+		:root:root:root:root [data-composer-field] + [data-composer-footer]:not(:has([data-error-line])) {
+			--look-row: var(--semantic-dimension-size-medium);
+			--look-foot: calc(0.5rem + var(--semantic-dimension-border-width-small));
+			--look-before: 3rem;
+
+			position: relative;
+			flex-wrap: nowrap;
+			align-items: center;
+			block-size: var(--look-row);
+			margin-block: calc(-1 * (var(--look-row) + var(--look-foot) + var(--semantic-dimension-space-gap-small)))
+				var(--look-foot);
+			/* The end is the room for the box's round buttons: Send or Stop, and three of plugins. */
+			margin-inline: var(--look-before) 9.5rem;
+			pointer-events: none;
+
+			& :is(button, a) {
+				pointer-events: auto;
+			}
+			& > * {
+				align-items: center;
+				flex-wrap: nowrap;
+				margin-inline: 0;
+			}
+			/* A long model name gives way, never the buttons beside it. */
+			& :is([data-providers-model-trigger], :has(> [data-providers-model-trigger])) {
+				flex: 0 1 auto;
+				min-inline-size: 0;
+			}
+			& :is([data-providers-thinking], :has(> [data-composer-figures])) {
+				flex: none;
+			}
+			/* The list of models says the provider too. */
+			& [data-providers-name] ~ * {
+				display: none;
+			}
+			& :is([data-composer-figures], [data-figure]) {
+				align-items: center;
+			}
+			/* The popover of the context has the cache where its own figure is hidden. */
+			& [data-figure="cache"],
+			& [data-figure="context"] :is([data-figure-value], [data-figure-loading]) {
+				display: none;
+			}
+		}
+		/* Chat mode's switch stands after Attach. */
+		:root:root:root:root [data-composer-field]:has([data-composer-chat-mode]) + [data-composer-footer] {
+			--look-before: 5.25rem;
+		}
+	}
+}
