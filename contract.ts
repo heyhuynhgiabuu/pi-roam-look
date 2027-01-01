@@ -16,6 +16,20 @@ import { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
 import { lookPlugin } from "./plugin.ts";
 
 export { messages } from "./messages.ts";
+export {
+	LookUndo,
+	MAX_CHECKPOINT_FILE_BYTES,
+	MAX_CHECKPOINT_STORE_BYTES,
+	MAX_PREVIEW_FILES,
+	MAX_UNDO_SUMMARY_LENGTH,
+	type PreparedRedo,
+	type PreparedRewind,
+	type RedoBannerState,
+	type RestoreResult,
+	type UndoFileAction,
+	type UndoFilePreview,
+	type UndoPreview,
+} from "./undo-contract.ts";
 
 export const UPDATE_STEPS_TOOL = "update_steps";
 export const MAX_STEPS = 12;

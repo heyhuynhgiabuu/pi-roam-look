@@ -1,9 +1,9 @@
 {
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "work.look",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"title": "Look",
-	"description": "A window shaped after Google Antigravity: rounded cards, projects above sessions, one message box, and live inline step checklists via update_steps. Colours stay with your theme.",
+	"description": "A window shaped after Google Antigravity: rounded cards, projects above sessions, one message box, live inline step checklists via update_steps, and hover-revealed Undo to this point with local file checkpoints. Colours stay with your theme.",
 	"icon": "draw",
 	"requires": ["pi.coding", "pi.harness", "pi.layout", "pi.transcript"]
 }

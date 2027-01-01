@@ -22,6 +22,7 @@ import {
 	TEST_MODEL_PROVIDER,
 	testModelProvider,
 	testServer,
+	thingsStore,
 	within,
 } from "@earendil-works/pi-roam/v1/testing";
 import type { ConversationView } from "@earendil-works/pi-roam/v1/web";
@@ -49,6 +50,31 @@ export async function startSessions(plugin: string, folder: string) {
 			const outsider = await makePerson(server, { name }, context);
 			return (await server.client(outsider, context)).root(work, context);
 		},
+		asRole: async <T>(
+			name: string,
+			session: SessionId,
+			role: "viewer" | "participant" | "editor",
+			work: (ctx: Ctx<PiRoamPrincipal>) => Promise<T>,
+		): Promise<T> => {
+			const guest = await makePerson(server, { name }, context);
+			const store = await thingsStore(server.host, context);
+			await store.setRole(
+				{
+					workspace: session,
+					party: { kind: "person", person: guest.person },
+					role,
+					source: { kind: "manual" },
+					by,
+				},
+				context,
+			);
+			return (await server.client(guest, context)).root(work, context);
+		},
+		setMain: (session: SessionId, conversation: ConversationKey) =>
+			asOwner(async (ctx) => {
+				const agent = withTicks(await agentOf(session, ctx), "configure")!;
+				await agent.setMain({ conversation }, ctx);
+			}),
 		mainKey: (session: SessionId): Promise<ConversationKey> =>
 			asOwner(async (ctx) => {
 				const agent = await agentOf(session, ctx);
@@ -83,10 +109,18 @@ export async function startSessions(plugin: string, folder: string) {
 				return sessionOf((await makeWorkspace(things, SessionWorkspace, session, ctx)).workspace);
 			}, context);
 		},
-		send: (session: SessionId) =>
+		send: (session: SessionId, text = "Go.", to?: "agent" | "people") =>
 			asOwner(async (ctx) => {
 				const conversation = withTicks(await mainOf(session, ctx), "send")!;
-				await conversation.submit({ parts: ["Go."], whenBusy: "steer", requestId: uuidv7() }, ctx);
+				await conversation.submit(
+					{
+						parts: [text],
+						whenBusy: "steer",
+						...(to === undefined ? {} : { to }),
+						requestId: uuidv7(),
+					},
+					ctx,
+				);
 			}),
 		answer: (session: SessionId, text: string) =>
 			asOwner(async (ctx) => {

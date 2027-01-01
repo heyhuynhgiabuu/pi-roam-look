@@ -16,6 +16,7 @@ folders: copy one from `~/.gemini/config/plugins/` to `~/.pi/roam-themes/` and a
 | Projects above sessions, each under a heading | `rail.tsx`: Pi Roam's own section, drawn over two models |
 | The session's name on its tab | `session-tab.tsx` |
 | Live inline step checklists (`update_steps`) | `worker.ts` + `steps-card.tsx`: direct main-conversation tool updating a single inline card in place |
+| Hover-revealed message actions & Undo to this point | `undo-overlay.tsx`, `undo-composer.tsx`, `undo-service.ts`, `undo-hook.ts`: hover/focus/tap bar (`time · Copy · Undo`), rewind with composer prefill, local file checkpoints with conflict detection, and one-click Redo |
 | Everything else | `look.css`: tokens first, then `data-*` names |
 
 A phone, a touch screen, a pane under 28rem and a failed change of the location keep Pi Roam's row below the message box.
@@ -40,7 +41,7 @@ Don't run it together with `svx.look`: both replace the same parts.
 
 ## Install
 
-Needs Pi Roam 1.12 or newer, and it asks for `pi.coding`, `pi.layout` and `pi.transcript`.
+Needs Pi Roam 1.12 or newer, and it asks for `pi.coding`, `pi.harness`, `pi.layout` and `pi.transcript`.
 
 From the shell, on the running Pi:
 
