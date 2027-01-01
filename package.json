@@ -1,13 +1,16 @@
 {
 	"name": "pi-roam-look",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"private": true,
-	"description": "A window shaped after Google Antigravity: a dark ground, content on rounded cards, projects above sessions, one message box. Colours stay with your theme.",
+	"description": "A window shaped after Google Antigravity: rounded cards, projects above sessions, one message box, and live inline step checklists via update_steps. Colours stay with your theme.",
 	"keywords": [
 		"pi-roam-plugin"
 	],
 	"license": "MIT",
 	"type": "module",
+	"exports": {
+		"./contract.ts": "./contract.ts"
+	},
 	"engines": {
 		"node": ">=26.15.1"
 	},

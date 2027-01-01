@@ -1,0 +1,260 @@
+/* Antigravity-inspired inline checklist card: translucent hairline frame over any Pi Roam theme. */
+
+.root {
+	align-self: stretch;
+	inline-size: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.pill {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	inline-size: fit-content;
+	max-inline-size: 100%;
+	min-block-size: 1.75rem;
+	padding-block: 0.25rem;
+	padding-inline: 0.5rem 0.65rem;
+	border: var(--semantic-dimension-border-width-small) solid
+		color-mix(in srgb, var(--semantic-color-border-secondary) 75%, transparent);
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: color-mix(in srgb, var(--semantic-color-background-surface) 72%, transparent);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	font-variant-numeric: tabular-nums;
+	line-height: 1.25;
+	text-align: start;
+	cursor: pointer;
+	transition:
+		background-color var(--semantic-transition-feedback),
+		border-color var(--semantic-transition-feedback),
+		color var(--semantic-transition-feedback);
+}
+
+@media (hover: hover) {
+	.pill:hover {
+		background: var(--semantic-color-background-fill-ghost-hover);
+		border-color: var(--semantic-color-border-secondary);
+		color: var(--semantic-color-text-primary);
+	}
+}
+
+.pill:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-halo) solid var(--semantic-color-focus-halo);
+	outline-offset: 2px;
+}
+
+/* Expand touch target to 44px+ on phones without bloating visual density between transcript rows. */
+@media (pointer: coarse) {
+	.pill {
+		min-block-size: 2rem;
+	}
+
+	.pill::after {
+		content: "";
+		position: absolute;
+		inset-block: -0.375rem;
+		inset-inline: -0.25rem;
+	}
+}
+
+.ring {
+	inline-size: 0.875rem;
+	block-size: 0.875rem;
+	flex: none;
+	transform: rotate(-90deg);
+}
+
+.ringTrack {
+	stroke: currentColor;
+	opacity: 0.28;
+}
+
+.ringArc {
+	stroke: currentColor;
+	opacity: 0.9;
+	transition: stroke-dashoffset var(--semantic-transition-feedback);
+}
+
+.pillText {
+	overflow-wrap: anywhere;
+}
+
+.pillMeta {
+	opacity: 0.85;
+}
+
+.pillFailed {
+	color: var(--semantic-color-text-negative);
+}
+
+.card {
+	inline-size: 100%;
+	box-sizing: border-box;
+	padding-block: 0.625rem;
+	padding-inline: 0.875rem;
+	border: var(--semantic-dimension-border-width-small) solid
+		color-mix(in srgb, var(--semantic-color-border-secondary) 85%, transparent);
+	border-radius: var(--semantic-dimension-radius-large);
+	background: color-mix(in srgb, var(--semantic-color-background-surface) 38%, transparent);
+}
+
+.detailCard {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+	padding-block: 0.375rem;
+	padding-inline: 0.125rem;
+	border: 0;
+	background: transparent;
+}
+
+.errorOutput {
+	margin: 0;
+	color: var(--semantic-color-text-negative);
+	font: var(--semantic-typography-code-secondary);
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.item {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.625rem;
+	font: var(--semantic-typography-ui-secondary);
+	line-height: 1.4;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 1rem;
+	block-size: 1.4em;
+	flex: none;
+}
+
+.iconSvg {
+	inline-size: 0.9375rem;
+	block-size: 0.9375rem;
+	flex: none;
+}
+
+.title {
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+
+.done {
+	color: var(--semantic-color-text-secondary);
+}
+
+.done .icon {
+	color: var(--semantic-color-icon-secondary);
+	opacity: 0.82;
+}
+
+.inProgress {
+	color: var(--semantic-color-text-primary);
+}
+
+.inProgress .icon {
+	color: var(--semantic-color-text-secondary);
+}
+
+.pending {
+	color: var(--semantic-color-text-primary);
+}
+
+.pending .icon {
+	color: var(--semantic-color-icon-secondary);
+	opacity: 0.78;
+}
+
+.skipped {
+	color: var(--semantic-color-text-secondary);
+	opacity: 0.78;
+}
+
+.skipped .title {
+	text-decoration: line-through;
+}
+
+.failed {
+	color: var(--semantic-color-text-negative);
+}
+
+.failed .icon {
+	color: var(--semantic-color-text-negative);
+}
+
+/* Antigravity 2x2 four-dot active indicator: static by default, pulses softly when motion is preferred. */
+.activeDots {
+	display: inline-grid;
+	grid-template-columns: repeat(2, 0.2rem);
+	grid-template-rows: repeat(2, 0.2rem);
+	gap: 0.14rem;
+	align-content: center;
+	justify-content: center;
+}
+
+.dot {
+	inline-size: 0.2rem;
+	block-size: 0.2rem;
+	border-radius: 50%;
+	background: currentColor;
+	opacity: 0.82;
+}
+
+@keyframes stepDotPulse {
+	0%,
+	100% {
+		opacity: 0.3;
+	}
+	50% {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.dot {
+		animation: stepDotPulse 1.2s ease-in-out infinite;
+	}
+
+	.dot:nth-child(2) {
+		animation-delay: 0.2s;
+	}
+
+	.dot:nth-child(4) {
+		animation-delay: 0.4s;
+	}
+
+	.dot:nth-child(3) {
+		animation-delay: 0.6s;
+	}
+}
+
+.visuallyHidden {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
